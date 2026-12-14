@@ -1,0 +1,8 @@
+dimension,google_gemini_ai_studio,chatgpt_free_tier
+Model / Free-Tier Offering,Gemini 2.5 Flash / Pro via Google AI Studio & Gemini API Free Tier,ChatGPT Web Free Tier (flagship cap with fallback to GPT-4o mini)
+Usage Limits (Free Tier),"Project-level dynamic caps: Flash ~15-60 RPM / ~1M TPM / ~1,500 RPD; Pro ~2 RPM / 32K TPM / 50 RPD",Standard text unlimited under fair-use; rolling 3-5h cap on flagship before GPT-4o mini fallback; strict upload/tool caps
+Context Window,1M to 2M tokens (fits full Brand Brief + 4 publications + reference corpus in one call),128k native API context for GPT-4o mini (effective web UI history constrained by session config)
+Speed & Cost,$0 on Free Tier; fast API batch execution (run_tool_comparison.py measures local RTT),$0 on Free Web Tier (no ongoing free API tier); manual browser workflow adds copy-paste latency
+Privacy & Data Retention,Free tier inputs/outputs may be reviewed & used to improve Google products; paid tier required for confidentiality,Default trains on free chats; can opt out via Settings -> Data controls -> 'Improve the model for everyone' OFF or Temporary Chat
+Integration & Automation,Native REST API & Python SDK + structured JSON mode (automates P1->P5 chain directly),Web UI only on free tier (no automated API chaining without paid API credits)
+Suitability for MediaMint,RECOMMENDED for automated prompt-chaining prototype (with synthetic data only on free tier; upgrade for real client data),Useful as secondary human-assisted editorial sandbox using Temporary Chat + synthetic inputs

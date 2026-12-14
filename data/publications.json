@@ -1,0 +1,34 @@
+[
+  {
+    "pub_id": "PUB-01",
+    "name": "Malabar Wanderer",
+    "format": "Print & Digital Travel Feature",
+    "target_word_count": [95, 145],
+    "audience": "Slow-travel readers across Kerala and South India",
+    "editorial_note": "Narrative lead with historical or sensory context, ending with verified tour logistics."
+  },
+  {
+    "pub_id": "PUB-02",
+    "name": "Kochi Harbour Gazette",
+    "format": "Weekend Lifestyle & Culture Column",
+    "target_word_count": [75, 120],
+    "audience": "Kochi urban residents and weekend visitors",
+    "editorial_note": "Crisp neighbourhood angle highlighting ferries, local artisans, and Saturday/Sunday mornings."
+  },
+  {
+    "pub_id": "PUB-03",
+    "name": "Deccan Coastlines",
+    "format": "Regional Eco-Tourism Digest",
+    "target_word_count": [85, 130],
+    "audience": "Sustainability-conscious domestic travellers",
+    "editorial_note": "Emphasize non-motorized/solar-hybrid craft, plastic-free refill policy, and 80% community revenue share."
+  },
+  {
+    "pub_id": "PUB-04",
+    "name": "Travancore Dispatch",
+    "format": "Newsletter & Social Travel Brief",
+    "target_word_count": [55, 95],
+    "audience": "Busy weekday commuters planning short coastal breaks",
+    "editorial_note": "Punchy hook, scannable facts (hours, guest cap, INR price), and clear booking lead-time reminder."
+  }
+]

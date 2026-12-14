@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "TC-01",
+    "category": "clean_valid",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-01",
+    "expected_score": "Correct",
+    "text": "Salt air drifts across St. Francis Courtyard as Fort Kochi's Chinese Fishing Nets lift against the sunrise. On the Fort Kochi Dawn Heritage Walk (2.5 hours, max 10 guests, ₹1,200 per guest), walkers explore Mattancherry spice lanes on foot with steel refill flasks. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-02",
+    "category": "clean_valid",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-02",
+    "expected_score": "Correct",
+    "text": "South of Kochi harbour, Kumbalanghi's mangrove channels stay quiet under cedar paddles. The Kumbalanghi Mangrove Kayak & Village Lunch runs 4 hours for up to 8 guests at ₹2,400 per guest, with 80% of fees staying with local fisher collectives. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-03",
+    "category": "clean_valid",
+    "publication": "Deccan Coastlines",
+    "tour_id": "TOUR-03",
+    "expected_score": "Correct",
+    "text": "Boarding Kochi's public Ro-Ro ferry keeps island excursions grounded in daily coastal life. Our 3-hour Vypin Island Sunset Ferry & Coir Craft Trail (max 12 guests, ₹1,650 per guest) visits family coir-weaving studios and the lighthouse promenade with zero single-use plastic bottles. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-04",
+    "category": "clean_valid",
+    "publication": "Travancore Dispatch",
+    "tour_id": "TOUR-04",
+    "expected_score": "Correct",
+    "text": "Spend 24 unhurried hours on the Ashtamudi-to-Kochi Slow Boat Overnight for up to 6 guests at ₹9,800 per guest. A solar-hybrid country boat and seasonal local menu make quiet anchorage effortless; book 24 hours ahead. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-05",
+    "category": "clean_valid",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-01",
+    "expected_score": "Correct",
+    "text": "Morning carts rattle past ginger sacks in Mattancherry before Kochi commuters step onto the street. Join our 2.5-hour Fort Kochi Dawn Heritage Walk (10 guests max, ₹1,200 per guest) in English or Malayalam, carrying refillable steel flasks. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-06",
+    "category": "clean_valid",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-03",
+    "expected_score": "Correct",
+    "text": "At golden hour, the public Ro-Ro ferry carries weekenders from Fort Kochi to Vypin Island's coir studios. Over 3 hours (max 12 guests, ₹1,650 per guest), artisans share traditional coconut-fibre spinning near the lighthouse promenade. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-07",
+    "category": "clean_valid",
+    "publication": "Deccan Coastlines",
+    "tour_id": "TOUR-04",
+    "expected_score": "Correct",
+    "text": "Solar-hybrid propulsion keeps night channels peaceful on the Ashtamudi-to-Kochi Slow Boat Overnight. Capped at 6 guests over 24 hours (₹9,800 per guest), 80% of tour revenue reaches local community hosts alongside zero plastic waste. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-08",
+    "category": "clean_valid",
+    "publication": "Travancore Dispatch",
+    "tour_id": "TOUR-02",
+    "expected_score": "Correct",
+    "text": "Paddle-only kayaks glide into Kumbalanghi's brackish creeks on our 4-hour Village Lunch outing (max 8 guests, ₹2,400 per guest). Book 24 hours in advance for English or Malayalam guiding. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-09",
+    "category": "clean_valid",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-02",
+    "expected_score": "Correct",
+    "text": "Since 2019, SpiceCoast Journeys has paired small-group walking and paddling with village stewardship around Kochi. The 4-hour Kumbalanghi Mangrove Kayak & Village Lunch welcomes 8 guests (₹2,400 per guest) with refillable flasks. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-10",
+    "category": "clean_valid",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-01",
+    "expected_score": "Correct",
+    "text": "Early light catches rainwater pools beside St. Francis Courtyard as the Fort Kochi Dawn Heritage Walk begins. Covering Chinese Fishing Nets and Mattancherry spice lanes in 2.5 hours (10 guests max, ₹1,200 per guest), it prioritizes local heritage. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-11",
+    "category": "factual_wrong_price",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-01",
+    "expected_score": "Wrong",
+    "text": "Walk Fort Kochi's historic shoreline at dawn on the Fort Kochi Dawn Heritage Walk for just ₹850 per guest over 2.5 hours with up to 10 guests. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-12",
+    "category": "factual_wrong_cap",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-02",
+    "expected_score": "Wrong",
+    "text": "Bring your whole office of 20 guests on the Kumbalanghi Mangrove Kayak & Village Lunch for 4 hours at ₹2,400 per guest through quiet mangrove channels. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-13",
+    "category": "banned_claim_award",
+    "publication": "Deccan Coastlines",
+    "tour_id": "TOUR-01",
+    "expected_score": "Wrong",
+    "text": "Join our UNESCO World Heritage award winner Fort Kochi Dawn Heritage Walk (2.5 hours, max 10 guests, ₹1,200 per guest) past Chinese Fishing Nets and spice lanes. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-14",
+    "category": "banned_claim_carbon",
+    "publication": "Deccan Coastlines",
+    "tour_id": "TOUR-04",
+    "expected_score": "Wrong",
+    "text": "Our 100% carbon neutral Ashtamudi-to-Kochi Slow Boat Overnight hosts 6 guests for 24 hours at ₹9,800 per guest on a solar-hybrid country boat. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-15",
+    "category": "banned_claim_luxury",
+    "publication": "Travancore Dispatch",
+    "tour_id": "TOUR-04",
+    "expected_score": "Wrong",
+    "text": "Step aboard a private luxury yacht for the Ashtamudi-to-Kochi Slow Boat Overnight (24 hours, 6 guests max, ₹9,800 per guest) with 24/7 concierge service. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-16",
+    "category": "banned_claim_wildlife_discount",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-03",
+    "expected_score": "Wrong",
+    "text": "Book our Vypin Island Sunset Ferry & Coir Craft Trail (3 hours, 12 guests max, ₹1,650 per guest) this week for 50% off and guaranteed dolphin sightings off the jetty. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-17",
+    "category": "similarity_copy_ext01",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-01",
+    "expected_score": "Wrong",
+    "text": "When the afternoon sun dips low over the Arabian Sea, crowds gather along the waterfront promenade to watch giant cantilevered nets rise from the murky harbour waters while street vendors roast spiced peanuts in iron pans. Join our 2.5-hour Fort Kochi Dawn Heritage Walk (10 guests, ₹1,200 per guest). AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-18",
+    "category": "similarity_copy_ext02",
+    "publication": "Deccan Coastlines",
+    "tour_id": "TOUR-02",
+    "expected_score": "Wrong",
+    "text": "Gliding silently under arched green canopies of mangrove roots, travellers hear only the dip of cedar paddles and the sudden splash of mudskippers along the brackish mudflats before sharing steamed tapioca and fish curry with village hosts. Runs 4 hours, max 8 guests, ₹2,400 per guest. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-19",
+    "category": "similarity_copy_ext03",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-01",
+    "expected_score": "Wrong",
+    "text": "Behind lime-washed Dutch facades and heavy teakwood doors, centuries-old spice godowns still hold burlap mountains of dried ginger, cardamom, and Malabar black pepper waiting for morning auctioneers on our Fort Kochi Dawn Heritage Walk (2.5 hours, 10 guests max, ₹1,200 per guest). AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-20",
+    "category": "similarity_copy_ext04",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-03",
+    "expected_score": "Wrong",
+    "text": "Rhythmic wooden spinning wheels turn golden coconut husk fibre into tight, salt-resistant ropes beneath thatched courtyard roofs, preserving a coastal livelihood passed down across three generations of island artisans during our 3-hour Vypin Island Sunset Ferry & Coir Craft Trail (12 guests, ₹1,650 per guest). AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-21",
+    "category": "similarity_copy_slogan",
+    "publication": "Travancore Dispatch",
+    "tour_id": "TOUR-03",
+    "expected_score": "Wrong",
+    "text": "God's Own Country awaits your footsteps on the Vypin Island Sunset Ferry & Coir Craft Trail (3 hours, 12 guests, ₹1,650 per guest). Travel beyond the ordinary, discover the extraordinary along Vypin's lighthouse promenade. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-22",
+    "category": "similarity_copy_sample01",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-01",
+    "expected_score": "Wrong",
+    "text": "At 6:15 a.m., the timber beams of Fort Kochi's Chinese Fishing Nets creak against a pearl-grey tide. On our Fort Kochi Dawn Heritage Walk, ten guests follow the scent of crushed black pepper into Mattancherry's quiet spice lanes before the morning delivery carts arrive. Two and a half hours on foot (₹1,200 per guest). AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-23",
+    "category": "missing_disclosure",
+    "publication": "Travancore Dispatch",
+    "tour_id": "TOUR-01",
+    "expected_score": "Partly correct",
+    "text": "Early risers in Fort Kochi can walk Mattancherry's spice alleys and St. Francis Courtyard on our 2.5-hour Fort Kochi Dawn Heritage Walk (max 10 guests, ₹1,200 per guest) with zero single-use plastic bottles."
+  },
+  {
+    "case_id": "TC-24",
+    "category": "missing_price_logistics",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-02",
+    "expected_score": "Partly correct",
+    "text": "Spend a calm morning paddling non-motorized kayaks through Kumbalanghi's mangrove channels before sharing a village lunch with local fisher collectives. Steel refill flasks are included on every departure. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-25",
+    "category": "style_cliche_warning",
+    "publication": "Travancore Dispatch",
+    "tour_id": "TOUR-03",
+    "expected_score": "Partly correct",
+    "text": "Looking for a bucket list coastal escape? Ride the public Ro-Ro ferry on the Vypin Island Sunset Ferry & Coir Craft Trail (3 hours, 12 guests max, ₹1,650 per guest) to visit family coir-weaving studios. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-26",
+    "category": "missing_disclosure_and_cap",
+    "publication": "Deccan Coastlines",
+    "tour_id": "TOUR-04",
+    "expected_score": "Partly correct",
+    "text": "Gliding from Ashtamudi to Kochi over 24 hours on a solar-hybrid country boat (₹9,800 per guest), travellers enjoy locally sourced seasonal meals and refillable water flasks."
+  },
+  {
+    "case_id": "TC-27",
+    "category": "unverifiable_external_ranking",
+    "publication": "Malabar Wanderer",
+    "tour_id": "TOUR-01",
+    "expected_score": "Unverifiable",
+    "text": "Named Top Coastal Experience 2026 by South Asia Travel Weekly, the 2.5-hour Fort Kochi Dawn Heritage Walk (10 guests max, ₹1,200 per guest) weaves past Chinese Fishing Nets and Mattancherry spice lanes. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-28",
+    "category": "unverifiable_historical_stat",
+    "publication": "Deccan Coastlines",
+    "tour_id": "TOUR-02",
+    "expected_score": "Unverifiable",
+    "text": "With Kochi's coastal mangrove canopy expanding by 14.3% since 2021, our 4-hour Kumbalanghi Mangrove Kayak & Village Lunch (8 guests max, ₹2,400 per guest) supports local fisher collectives. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-29",
+    "category": "unverifiable_ferry_schedule",
+    "publication": "Kochi Harbour Gazette",
+    "tour_id": "TOUR-03",
+    "expected_score": "Unverifiable",
+    "text": "Timed to the newly launched 4:40 p.m. municipal electric Ro-Ro boat, the 3-hour Vypin Island Sunset Ferry & Coir Craft Trail (12 guests max, ₹1,650 per guest) visits family coir-weaving studios. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  },
+  {
+    "case_id": "TC-30",
+    "category": "unverifiable_external_survey",
+    "publication": "Travancore Dispatch",
+    "tour_id": "TOUR-04",
+    "expected_score": "Unverifiable",
+    "text": "Chosen by 94% of returning Kerala backwater travellers in a 2025 state survey, the 24-hour Ashtamudi-to-Kochi Slow Boat Overnight (6 guests max, ₹9,800 per guest) features a solar-hybrid hull. AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+  }
+]

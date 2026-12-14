@@ -1,0 +1,19 @@
+flowchart TD
+    START([Start: Brand Brief + 3 Sample Posts]) --> S1["Stage 1: Brand Voice Analysis (P1)"]
+    S1 --> G1{Voice Profile Validated Against Samples?}
+    G1 -- No --> S1
+    G1 -- Yes --> S2["Stage 2: Content Generation (P2)"]
+    S2 --> G2{JSON Schema & Format Valid?}
+    G2 -- No --> S2
+    G2 -- Yes --> S3["Stage 3: Fact, Originality & Licence Checks (P3)"]
+    S3 --> D_FACT{Factual Claims Verified?}
+    D_FACT -- "Wrong / Unverifiable" --> H_FACT[["Human Review: Resolve Fact or Unverifiable Claim"]]
+    H_FACT --> S2
+    D_FACT -- Yes --> D_ORIG{Similarity Risk Flagged?}
+    D_ORIG -- "Yes (Flagged)" --> P4["Rewrite if Flagged (P4) + Re-Verify"]
+    P4 --> S3
+    D_ORIG -- "No (Original)" --> H_MGR[["Human Approval Checkpoint: Manager Review (HITL)"]]
+    H_MGR --> D_APP{Manager Approves?}
+    D_APP -- Rejected / Revise --> S2
+    D_APP -- Approved --> DISC["Stage 4: Apply Human-Reviewed AI Disclosure (P5)"]
+    DISC --> END([End: Final Approved Content on Calendar])

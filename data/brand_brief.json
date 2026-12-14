@@ -1,0 +1,96 @@
+{
+  "brand_name": "SpiceCoast Journeys",
+  "agency": "MediaMint",
+  "city": "Kochi",
+  "founded_year": 2019,
+  "headquarters": "Princess Street, Fort Kochi, Ernakulam, Kerala",
+  "brand_voice": {
+    "tone": "Warm, observant, unhurried, grounded in local detail",
+    "style_rules": [
+      "Open with a sensory Kochi coastal or backwater detail rather than generic travel clichés",
+      "Use active verbs and concise paragraphs (2-3 sentences max)",
+      "Highlight local craftspeople, tides, and community stewardship without exoticizing",
+      "Include exact verified duration, group cap, and INR pricing when mentioning a tour"
+    ],
+    "avoid": [
+      "Overused travel buzzwords: 'hidden gem', 'bucket list', 'paradise on earth', 'once in a lifetime'",
+      "Exaggerated superlatives: 'best in India', 'guaranteed', '100% carbon neutral'",
+      "Fabricated awards, discounts, or unverified wildlife guarantees"
+    ]
+  },
+  "verified_tours": [
+    {
+      "id": "TOUR-01",
+      "name": "Fort Kochi Dawn Heritage Walk",
+      "duration_hours": 2.5,
+      "max_guests": 10,
+      "price_inr": 1200,
+      "highlights": [
+        "Chinese Fishing Nets at sunrise",
+        "Mattancherry spice lanes",
+        "St. Francis Courtyard"
+      ],
+      "transport": "On foot"
+    },
+    {
+      "id": "TOUR-02",
+      "name": "Kumbalanghi Mangrove Kayak & Village Lunch",
+      "duration_hours": 4.0,
+      "max_guests": 8,
+      "price_inr": 2400,
+      "highlights": [
+        "Non-motorized mangrove kayaking",
+        "Local fisher collective hospitality",
+        "Seasonal Kerala village lunch"
+      ],
+      "transport": "Paddle kayak only (non-motorized)"
+    },
+    {
+      "id": "TOUR-03",
+      "name": "Vypin Island Sunset Ferry & Coir Craft Trail",
+      "duration_hours": 3.0,
+      "max_guests": 12,
+      "price_inr": 1650,
+      "highlights": [
+        "Public Ro-Ro ferry jetty crossing",
+        "Family coir-weaving studio visit",
+        "Vypin lighthouse promenade"
+      ],
+      "transport": "Public ferry and walking"
+    },
+    {
+      "id": "TOUR-04",
+      "name": "Ashtamudi-to-Kochi Slow Boat Overnight",
+      "duration_hours": 24.0,
+      "max_guests": 6,
+      "price_inr": 9800,
+      "highlights": [
+        "Solar-hybrid country boat",
+        "Locally sourced seasonal menu",
+        "Quiet overnight anchorage"
+      ],
+      "transport": "Solar-hybrid country boat"
+    }
+  ],
+  "verified_facts": {
+    "community_revenue_share_percent": 80,
+    "single_use_plastic_policy": "Zero single-use plastic water bottles; steel refill flasks provided",
+    "max_group_cap_overall": 12,
+    "booking_lead_time_hours": 24,
+    "languages_offered": ["English", "Malayalam"]
+  },
+  "banned_claims": [
+    "UNESCO World Heritage award winner",
+    "100% carbon neutral",
+    "zero emissions",
+    "private luxury yacht",
+    "5-star houseboat",
+    "50% off",
+    "24/7 concierge",
+    "guaranteed dolphin sightings",
+    "best tour in India"
+  ],
+  "pending_disclosure_line": "AI-assisted draft: Generated with AI assistance; pending human editorial review.",
+  "approved_disclosure_line": "AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor.",
+  "mandatory_disclosure_line": "AI-assisted content: This draft was generated with AI assistance and reviewed by a human editor."
+}

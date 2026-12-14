@@ -1,0 +1,2 @@
+# Uses Python 3 standard library only (sqlite3, http.server, urllib, json, csv).
+# No external pip dependencies are required for the web application or pipeline.

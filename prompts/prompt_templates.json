@@ -1,0 +1,231 @@
+{
+  "library_version": "1.3.0",
+  "agency": "MediaMint (Kochi)",
+  "variant": "Variant E — 4 Regional Publications, Fictional Travel Articles",
+  "prompts": [
+    {
+      "prompt_id": "P1_AnalyzeBrandVoice",
+      "version": "1.3.0",
+      "purpose": "Analyze 3 sample posts and the brand brief to extract an evidence-backed JSON brand voice profile.",
+      "placeholders": ["[BRAND_NAME]", "[CITY]", "[TARGET_AUDIENCE]", "[CONTENT_OBJECTIVES]", "[SAMPLE_POST_1]", "[SAMPLE_POST_2]", "[SAMPLE_POST_3]", "[BANNED_PHRASES_LIST]"],
+      "six_blocks": {
+        "role": "You are a Senior Brand Strategist at MediaMint in [CITY] calibrating brand voice for [TARGET_AUDIENCE].",
+        "context": "Content objectives: [CONTENT_OBJECTIVES]. You are given three approved exemplar posts for [BRAND_NAME]: Post 1: [SAMPLE_POST_1] | Post 2: [SAMPLE_POST_2] | Post 3: [SAMPLE_POST_3].",
+        "task": "Analyze tone, vocabulary, sentence length/structure, sensory openings, recurring logistics, and prohibited phrases across the three samples to output a structured voice profile.",
+        "constraints": [
+          "Ground every extracted style rule strictly in observable patterns from the three provided sample posts.",
+          "NEGATIVE CONSTRAINT: NEVER invent brand history, awards, or slogans absent from the sample posts.",
+          "NEGATIVE CONSTRAINT: NEVER recommend banned clichés listed in [BANNED_PHRASES_LIST]."
+        ],
+        "examples": [
+          {
+            "input": "3 sample posts covering Fort Kochi dawn walks, Kumbalanghi paddles, and Vypin ferries.",
+            "output": {
+              "brand_name": "SpiceCoast Journeys",
+              "tone_descriptors": ["warm", "observant", "unhurried", "locally grounded"],
+              "opening_pattern": "Sensory Kochi time-of-day or coastal detail before naming the tour",
+              "sentence_length_range": [13, 29],
+              "mandatory_logistics": ["duration_hours", "max_guests", "price_inr"],
+              "forbidden_cliches": ["hidden gem", "bucket list", "paradise on earth"],
+              "evidence_summary": {"sample_ids": ["SAMPLE-01", "SAMPLE-02", "SAMPLE-03"]}
+            }
+          }
+        ],
+        "format": "Return strictly valid JSON matching output_schema."
+      },
+      "interface_contract": {
+        "input_schema": {"brand_brief": "object", "sample_posts": "array[3]", "target_audience": "string", "content_objectives": "string"},
+        "output_schema": {"brand_name": "string", "tone_descriptors": "array[string]", "opening_pattern": "string", "sentence_length_range": "array[2]", "mandatory_logistics": "array[string]", "forbidden_cliches": "array[string]", "evidence_summary": "object"},
+        "required_fields": ["brand_name", "tone_descriptors", "mandatory_logistics", "forbidden_cliches", "evidence_summary"],
+        "optional_fields": ["avg_sentence_words", "recurring_vocabulary"],
+        "validation_rules": ["tone_descriptors non-empty", "evidence_summary confirms all 3 sample posts support mandatory_logistics"],
+        "error_conditions": ["Missing sample post", "Invalid JSON", "Ungrounded rule not present in samples"],
+        "next_step_conditions": "Proceed to P2 only when validate_stage_contract('P1', output) passes."
+      }
+    },
+    {
+      "prompt_id": "P2_DraftTravelArticle",
+      "version": "1.3.0",
+      "purpose": "Generate an original travel piece in the approved brand voice for one of the 4 regional publications.",
+      "placeholders": ["[BRAND_NAME]", "[PUBLICATION]", "[CONTENT_TYPE]", "[AUDIENCE]", "[TOPIC]", "[TARGET_WORD_MIN]", "[TARGET_WORD_MAX]", "[VOICE_PROFILE_JSON]", "[VERIFIED_TOUR_JSON]", "[PENDING_DISCLOSURE_LINE]"],
+      "six_blocks": {
+        "role": "You are a Kochi-based Travel Copywriter at MediaMint writing a [CONTENT_TYPE] for [PUBLICATION] reaching [AUDIENCE].",
+        "context": "Write an original piece for [BRAND_NAME] using voice profile [VOICE_PROFILE_JSON] and exact verified tour facts [VERIFIED_TOUR_JSON]. Topic: [TOPIC].",
+        "task": "Draft one cohesive regional travel piece between [TARGET_WORD_MIN] and [TARGET_WORD_MAX] words that opens with a grounded coastal detail, integrates verified logistics, and appends [PENDING_DISCLOSURE_LINE] truthfully.",
+        "constraints": [
+          "Cite exact duration_hours, max_guests, and price_inr from [VERIFIED_TOUR_JSON].",
+          "End verbatim with [PENDING_DISCLOSURE_LINE] (never claim human review before review occurs).",
+          "NEGATIVE CONSTRAINT: NEVER copy 5 or more consecutive words from sample posts, reference articles, or competitor slogans.",
+          "NEGATIVE CONSTRAINT: NEVER fabricate rankings, external survey percentages, discounts, or unverified environmental certifications."
+        ],
+        "examples": [
+          {
+            "input": "Publication: Malabar Wanderer | Type: Print & Digital Feature | Tour: TOUR-01 | Topic: Spice warehouses before dawn",
+            "output": {
+              "publication": "Malabar Wanderer",
+              "tour_id": "TOUR-01",
+              "headline": "Pepper Bales and Dawn Tides in Fort Kochi",
+              "body": "Long before commuter ferries crowd the Ernakulam channel... AI-assisted draft: Generated with AI assistance; pending human editorial review.",
+              "word_count": 108,
+              "claims_used": ["2.5 hours", "10 guests", "₹1,200"],
+              "disclosure_included": true
+            }
+          }
+        ],
+        "format": "Return strictly valid JSON matching output_schema."
+      },
+      "interface_contract": {
+        "input_schema": {"voice_profile": "object", "topic": "string", "content_type": "string", "publication": "string", "audience": "string", "tour_facts": "object"},
+        "output_schema": {"publication": "string", "tour_id": "string", "headline": "string", "body": "string", "word_count": "integer", "claims_used": "array[string]", "disclosure_included": "boolean"},
+        "required_fields": ["publication", "tour_id", "headline", "body", "disclosure_included"],
+        "optional_fields": ["word_count", "claims_used", "content_type"],
+        "validation_rules": ["body non-empty", "disclosure_included == true", "must not claim human review before Stage 4"],
+        "error_conditions": ["Invalid JSON", "Missing body or headline", "API HTTP 429 rate limit or timeout"],
+        "next_step_conditions": "Proceed to P3 only when validate_stage_contract('P2', output) passes."
+      }
+    },
+    {
+      "prompt_id": "P3_CheckClaimsAndOriginality",
+      "version": "1.3.0",
+      "purpose": "Verify factual claims against the brand brief, detect similarity/licence risks across corpus + 4 publications, and classify status.",
+      "placeholders": ["[DRAFT_TEXT]", "[BRAND_BRIEF_JSON]", "[EXISTING_CORPUS_JSON]", "[SIMILARITY_THRESHOLD]"],
+      "six_blocks": {
+        "role": "You are an Editorial Fact-Checker & Originality Auditor at MediaMint.",
+        "context": "Before manager approval, every piece must be verified against [BRAND_BRIEF_JSON] and compared against [EXISTING_CORPUS_JSON], sample posts, and the 4 regional publication datasets (threshold [SIMILARITY_THRESHOLD]).",
+        "task": "Extract every factual claim in [DRAFT_TEXT], classify each as Correct, Partly correct, Wrong, or Unverifiable with reason and evidence_reference, check truthful disclosure, and report any overlapping text or slogan matches.",
+        "constraints": [
+          "Classify overall_score as exactly one of: Correct, Partly correct, Wrong, or Unverifiable.",
+          "State explicitly that similarity scores flag overlapping text for review and do not prove plagiarism or legal infringement.",
+          "NEGATIVE CONSTRAINT: NEVER treat the Brand Brief as proof of an external ranking, survey, or third-party timetable.",
+          "NEGATIVE CONSTRAINT: NEVER allow a pre-review draft to claim it was already reviewed by a human editor."
+        ],
+        "examples": [
+          {
+            "input": "Draft quoting '₹850 per guest' and sharing a 30-word span from EXT-04.",
+            "output": {
+              "overall_score": "Wrong",
+              "claim_checks": [{"claim": "₹850", "status": "Wrong", "reason": "Contradicts TOUR-01 official price ₹1,200.", "evidence_reference": "brand_brief.json (TOUR-01.price_inr)"}],
+              "disclosure_present": true,
+              "similarity_risk": true,
+              "matched_sources": ["EXT-04"],
+              "rewrite_required": true
+            }
+          }
+        ],
+        "format": "Return strictly valid JSON matching output_schema."
+      },
+      "interface_contract": {
+        "input_schema": {"draft_text": "string", "brand_brief": "object", "existing_corpus": "array", "regional_pieces": "array"},
+        "output_schema": {"overall_score": "enum[Correct,Partly correct,Wrong,Unverifiable]", "claim_checks": "array[object]", "disclosure_present": "boolean", "similarity_risk": "boolean", "matched_sources": "array[string]", "flagged_spans": "array[string]", "rewrite_required": "boolean"},
+        "required_fields": ["overall_score", "claim_checks", "disclosure_present", "similarity_risk", "rewrite_required"],
+        "optional_fields": ["matched_sources", "flagged_spans", "human_escalation_required"],
+        "validation_rules": ["overall_score in allowed enum", "each claim_check includes reason and evidence_reference"],
+        "error_conditions": ["Invalid score label", "Missing claim_checks array"],
+        "next_step_conditions": "If similarity_risk == true -> route to P4. If Wrong/Unverifiable -> block & escalate. If Correct & PASS -> route to Stage 4 (P5)."
+      }
+    },
+    {
+      "prompt_id": "P4_RewriteFlaggedText",
+      "version": "1.3.0",
+      "purpose": "Special Requirement: Structurally rewrite similarity-flagged text while preserving verified facts, brand voice, and pending disclosure.",
+      "placeholders": ["[FLAGGED_DRAFT]", "[FLAGGED_SPANS_JSON]", "[MATCHED_SOURCE_TEXT]", "[VERIFIED_TOUR_JSON]", "[PENDING_DISCLOSURE_LINE]"],
+      "six_blocks": {
+        "role": "You are a Senior Copy Editor at MediaMint specializing in originality remediation.",
+        "context": "Stage 3 flagged [FLAGGED_DRAFT] for overlapping with [MATCHED_SOURCE_TEXT] on spans [FLAGGED_SPANS_JSON].",
+        "task": "Rewrite the flagged passages completely using fresh Kochi coastal details, new syntax, and active verbs while keeping all facts in [VERIFIED_TOUR_JSON] accurate and ending verbatim with [PENDING_DISCLOSURE_LINE].",
+        "constraints": [
+          "Document all changes in change_summary for before-and-after auditing.",
+          "Preserve verified duration_hours, max_guests, and price_inr exactly.",
+          "NEGATIVE CONSTRAINT: NEVER perform shallow synonym swaps that preserve source sentence structure.",
+          "NEGATIVE CONSTRAINT: NEVER introduce new claims outside [VERIFIED_TOUR_JSON]."
+        ],
+        "examples": [
+          {
+            "input": "PC-03 flagged for 30-word overlap with EXT-04.",
+            "output": {
+              "rewritten_body": "Inside Vypin's shaded family courtyards, coir weavers twist retted coconut husk into sturdy harbour cordage...",
+              "change_summary": "Replaced copied EXT-04 opening with original courtyard workshop prose; preserved 3h, 12 guests, ₹1,650.",
+              "disclosure_included": true
+            }
+          }
+        ],
+        "format": "Return strictly valid JSON matching output_schema."
+      },
+      "interface_contract": {
+        "input_schema": {"flagged_draft": "string", "flagged_spans": "array[string]", "matched_source_text": "string", "verified_tour": "object"},
+        "output_schema": {"rewritten_body": "string", "change_summary": "string", "disclosure_included": "boolean"},
+        "required_fields": ["rewritten_body", "change_summary", "disclosure_included"],
+        "optional_fields": ["preserved_facts"],
+        "validation_rules": ["rewritten_body non-empty", "must loop back through P3 to verify similarity drop and claim correctness"],
+        "error_conditions": ["Rewritten copy still exceeds similarity threshold", "Facts altered during rewrite"],
+        "next_step_conditions": "Always re-enter P3 after rewriting; store before/after record in SQLite rewriting_history."
+      }
+    },
+    {
+      "prompt_id": "P5_FinalizeWithDisclosure",
+      "version": "1.3.0",
+      "purpose": "Prepare final release packet requiring explicit manager approval before switching to human-reviewed disclosure.",
+      "placeholders": ["[VERIFIED_BODY]", "[PUBLICATION]", "[TOUR_ID]", "[SIMILARITY_SCORE]", "[CLAIM_STATUS]", "[APPROVED_DISCLOSURE_LINE]"],
+      "six_blocks": {
+        "role": "You are a Publication Release Coordinator at MediaMint.",
+        "context": "Draft [VERIFIED_BODY] for [PUBLICATION] ([TOUR_ID]) passed Stage 3 with claim_status=[CLAIM_STATUS] and post-check similarity=[SIMILARITY_SCORE].",
+        "task": "Assemble the final approval packet in SQLite with PENDING_MANAGER_REVIEW status; apply [APPROVED_DISCLOSURE_LINE] only upon explicit manager approval.",
+        "constraints": [
+          "Include claim verification status, originality status, and publication metadata.",
+          "NEGATIVE CONSTRAINT: NEVER set human_approval_status to APPROVED automatically without human manager action.",
+          "NEGATIVE CONSTRAINT: NEVER insert [APPROVED_DISCLOSURE_LINE] until a human editor has actually approved the item."
+        ],
+        "examples": [
+          {
+            "input": "Verified PC-03 post-rewrite awaiting manager sign-off.",
+            "output": {
+              "publication": "Malabar Wanderer",
+              "tour_id": "TOUR-03",
+              "final_copy": "Inside Vypin's shaded family courtyards... AI-assisted draft: Generated with AI assistance; pending human editorial review.",
+              "similarity_score": 0.1629,
+              "claim_status": "Correct",
+              "disclosure_verified": true,
+              "human_approval_status": "PENDING_MANAGER_REVIEW"
+            }
+          }
+        ],
+        "format": "Return strictly valid JSON matching output_schema."
+      },
+      "interface_contract": {
+        "input_schema": {"verified_body": "string", "publication": "string", "tour_id": "string", "similarity_score": "number", "claim_status": "string"},
+        "output_schema": {"publication": "string", "tour_id": "string", "final_copy": "string", "similarity_score": "number", "claim_status": "string", "disclosure_verified": "boolean", "human_approval_status": "enum[PENDING_MANAGER_REVIEW,APPROVED,REJECTED]"},
+        "required_fields": ["publication", "tour_id", "final_copy", "similarity_score", "claim_status", "disclosure_verified", "human_approval_status"],
+        "optional_fields": ["manager_notes"],
+        "validation_rules": ["human_approval_status starts as PENDING_MANAGER_REVIEW", "APPROVED allowed only when claim_status=='Correct' and originality=='PASS'"],
+        "error_conditions": ["Attempted approval bypass on Wrong/Flagged draft"],
+        "next_step_conditions": "Manager approves -> update disclosure to approved_disclosure_line & publish; Manager rejects -> return to Stage 2/3."
+      }
+    }
+  ],
+  "version_history": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-10",
+      "change": "Baseline single-shot prompt with Role, Task, and plain-text output.",
+      "observed_issue": "Omitted AI disclosure lines in drafts and allowed fabricated prices/awards."
+    },
+    {
+      "version": "v1.1.0",
+      "date": "2026-12-12",
+      "change": "Iteration 1 (single-variable change): Added 6-block structure, strict JSON schemas, and negative constraints.",
+      "observed_issue": "Eliminated formatting failures and banned-claim drift, but paraphrased overlap with reference corpus still triggered high shingle similarity."
+    },
+    {
+      "version": "v1.2.0",
+      "date": "2026-12-14",
+      "change": "Iteration 2 (single-variable change): Added dedicated P3 audit + P4 rewrite loop and official-entity masking in similarity_engine.py.",
+      "observed_issue": "Flagged drafts rewritten below threshold while preserving Brand Brief facts; false positives on clean articles dropped to 0."
+    },
+    {
+      "version": "v1.3.0",
+      "date": "2026-12-14",
+      "change": "Iteration 3: Added explicit interface_contract schemas, truthful pre-review vs post-review disclosure enforcement, and SQLite HITL approval gating.",
+      "observed_issue": "Eliminated premature 'verified by human' wording before actual manager review; persisted full audit trail in SQLite."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+data/mediamint.db
+data/*.db-journal
+.DS_Store
